@@ -140,6 +140,11 @@ a { color: var(--green); font-weight: 600; }
   font: 600 15px var(--font-body);
 }
 
+/* Sell-flow progress: filled / empty segments under the header. */
+.steps { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter) 10px; display: flex; gap: 6px; }
+.step { flex: 1; height: 10px; border: 2px solid var(--green-soft); border-radius: 4px; }
+.step-done { background: var(--marigold); border-color: var(--marigold); }
+
 /* ---------------------------------------------------------------- bilingual label */
 .bi { display: inline-flex; flex-direction: column; line-height: 1.15; text-align: inherit; }
 .bi-en { font-size: 0.72em; font-weight: 500; opacity: 0.9; font-family: var(--font-body); }
@@ -325,3 +330,21 @@ table.data .num { text-align: right; }
 /* The one allowed animation: a short confirmation pop. */
 @keyframes pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 .pop { animation: pop 300ms ease-out; }
+
+/* ---------------------------------------------------------------- sell flow */
+.photo-preview { width: 100%; max-height: 260px; object-fit: contain; border: var(--outline-worker) solid var(--ink); border-radius: var(--radius); background: var(--green-soft); }
+.photo-thumb { width: 72px; height: 72px; object-fit: cover; border: 2px solid var(--ink); border-radius: 8px; }
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.cat-grid .choice { min-height: 64px; font-size: 15px; padding: 8px; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper .btn { min-width: var(--touch); padding: 0; }
+.stepper output { font: 700 28px var(--font-display); min-width: 48px; text-align: center; }
+.check-row { display: flex; align-items: flex-start; gap: 12px; min-height: var(--touch); padding: 12px; border: var(--outline-worker) solid var(--ink); border-radius: var(--radius); cursor: pointer; }
+.check-row input { width: 28px; height: 28px; flex: none; margin: 0; accent-color: var(--green); }
+.check-row:has(input:checked) { background: var(--green-soft); }
+.method { font-size: var(--fs-helper); }
+.method summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.method table { width: 100%; border-collapse: collapse; }
+.method td { padding: 4px 0; border-bottom: 1px solid var(--marigold-soft); }
+.hash-full { font: 600 13px ui-monospace, 'Cascadia Mono', Consolas, monospace; word-break: break-all; background: var(--green-soft); border: 2px dashed var(--green); border-radius: 8px; padding: 8px; color: var(--green); }

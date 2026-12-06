@@ -13,9 +13,13 @@ interface Props {
   children: ReactNode;
   /** Bottom-pinned primary action (worker screens). */
   action?: ReactNode;
+  /** Sell-flow step (0-4) shown as filled/empty segments: photo, works?, price, safety, sell. */
+  progress?: number;
 }
 
-export function Screen({ kind, children, action }: Props) {
+const STEP_KEYS = ['sell.stepPhoto', 'sell.stepWorks', 'sell.stepPrice', 'sell.stepSafety', 'sell.stepSell'];
+
+export function Screen({ kind, children, action, progress }: Props) {
   const { t, i18n } = useTranslation();
   const { session, profile, signOut } = useAuth();
 
@@ -54,6 +58,14 @@ export function Screen({ kind, children, action }: Props) {
             </button>
           )}
         </div>
+        {progress !== undefined && (
+          <div className="steps" role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={progress + 1}
+            aria-valuetext={`${progress + 1} / 5: ${t(STEP_KEYS[progress])}`}>
+            {STEP_KEYS.map((k, i) => (
+              <span key={k} className={`step ${i <= progress ? 'step-done' : ''}`} title={t(k)} />
+            ))}
+          </div>
+        )}
       </header>
       <main className="page" id="main">
         {children}
