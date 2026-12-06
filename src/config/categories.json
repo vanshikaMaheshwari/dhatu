@@ -1,0 +1,15 @@
+{
+  "_note": "Device categories. typical_kg_* is per unit and drives the auditor's weight-outlier flag.",
+  "categories": [
+    { "slug": "phone",           "name": "Smartphone",                          "name_hi": "स्मार्टफ़ोन",                     "is_hazardous": false, "is_battery": false, "has_screen": true,  "has_battery": true,  "reusable": true,  "repairable": true,  "typical_kg_min": 0.12, "typical_kg_max": 0.25 },
+    { "slug": "feature_phone",   "name": "Keypad phone",                        "name_hi": "कीपैड फ़ोन",                      "is_hazardous": false, "is_battery": false, "has_screen": true,  "has_battery": true,  "reusable": true,  "repairable": true,  "typical_kg_min": 0.07, "typical_kg_max": 0.12 },
+    { "slug": "tablet",          "name": "Tablet",                              "name_hi": "टैबलेट",                          "is_hazardous": false, "is_battery": false, "has_screen": true,  "has_battery": true,  "reusable": true,  "repairable": true,  "typical_kg_min": 0.3,  "typical_kg_max": 0.7 },
+    { "slug": "laptop",          "name": "Laptop",                              "name_hi": "लैपटॉप",                          "is_hazardous": false, "is_battery": false, "has_screen": true,  "has_battery": true,  "reusable": true,  "repairable": true,  "typical_kg_min": 1.0,  "typical_kg_max": 3.0 },
+    { "slug": "desktop_pc",      "name": "Desktop computer",                    "name_hi": "डेस्कटॉप कंप्यूटर",                "is_hazardous": false, "is_battery": false, "has_screen": false, "has_battery": false, "reusable": true,  "repairable": true,  "typical_kg_min": 5.0,  "typical_kg_max": 12.0 },
+    { "slug": "charger",         "name": "Charger or adapter",                  "name_hi": "चार्जर या एडॉप्टर",                 "is_hazardous": false, "is_battery": false, "has_screen": false, "has_battery": false, "reusable": true,  "repairable": false, "typical_kg_min": 0.05, "typical_kg_max": 0.3 },
+    { "slug": "battery_li",      "name": "Lithium battery",                     "name_hi": "लिथियम बैटरी",                    "is_hazardous": true,  "is_battery": true,  "has_screen": false, "has_battery": false, "reusable": false, "repairable": false, "typical_kg_min": 0.03, "typical_kg_max": 1.0 },
+    { "slug": "cable",           "name": "Cables and wires",                    "name_hi": "तार और केबल",                     "is_hazardous": false, "is_battery": false, "has_screen": false, "has_battery": false, "reusable": false, "repairable": false, "typical_kg_min": 0.1,  "typical_kg_max": 25.0 },
+    { "slug": "small_appliance", "name": "Small appliance (fan, mixer, iron)",  "name_hi": "छोटा उपकरण (पंखा, मिक्सी, प्रेस)",    "is_hazardous": false, "is_battery": false, "has_screen": false, "has_battery": false, "reusable": true,  "repairable": true,  "typical_kg_min": 0.5,  "typical_kg_max": 5.0 },
+    { "slug": "crt_tv",          "name": "Old box TV or monitor (CRT)",         "name_hi": "पुराना डिब्बा टीवी (CRT)",            "is_hazardous": true,  "is_battery": false, "has_screen": true,  "has_battery": false, "reusable": false, "repairable": false, "typical_kg_min": 12.0, "typical_kg_max": 35.0 }
+  ]
+}

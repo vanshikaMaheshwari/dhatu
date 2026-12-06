@@ -1,0 +1,11 @@
+{
+  "_note": "Tunable rules. Seeded into app_settings; auditors can edit them in the app.",
+  "settings": {
+    "min_bid_ratio":             { "value": 0.8, "description": "Minimum bid as a share of the fair estimate (enforced server-side)" },
+    "fallback_after_minutes":    { "value": 30,  "description": "Offer the fallback buyer if no bid arrives within this many minutes" },
+    "priority_window_minutes":   { "value": 60,  "description": "Working/repairable lots are shown only to refurbishers and repairers for this long before recyclers see them" },
+    "kiosk_count":               { "value": 5,   "description": "Number of suggested collection kiosks (k-means)" },
+    "kiosk_radius_m":            { "value": 1500, "description": "Coverage radius drawn around each suggested kiosk" },
+    "report_rate_limit_per_hour": { "value": 5,  "description": "Citizen reports allowed per device/IP per hour" }
+  }
+}

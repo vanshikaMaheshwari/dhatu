@@ -1,0 +1,33 @@
+/* "Bazaar signboard" design tokens. Use NOTHING outside this palette.
+   Contrast pairs (WCAG AA, 4.5:1 or better):
+     ink on paper ~14:1, ink on marigold ~9:1, ink on marigold-soft ~12:1,
+     green-soft on green ~8:1, green on green-soft ~8:1, red on paper ~7:1,
+     red-dark on red-soft ~10:1, muted on paper ~6.5:1 */
+:root {
+  --ink: #2c2c2a;
+  --paper: #ffffff;
+  --green: #27500a;
+  --green-soft: #eaf3de;
+  --marigold: #fac775;
+  --marigold-deep: #ef9f27;
+  --marigold-soft: #faeeda;
+  --red: #a32d2d;
+  --red-soft: #fcebeb;
+  --red-dark: #791f1f;
+  --muted: #5f5e5a;
+
+  --font-display: 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  --fs-price: 36px;
+  --fs-title: 24px;
+  --fs-body: 17px;
+  --fs-helper: 14px;
+
+  --radius: 10px;
+  --outline-worker: 3px;
+  --outline-data: 2px;
+  --shadow-sign: 3px 3px 0 var(--ink);
+  --touch: 56px;
+  --gutter: 16px;
+}

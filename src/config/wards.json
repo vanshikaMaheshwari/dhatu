@@ -1,0 +1,13 @@
+{
+  "_note": "APPROXIMATE centre points chosen by hand for the demo. Not official ward boundaries or codes.",
+  "wards": [
+    { "id": "seelampur",      "name": "Seelampur",                        "name_hi": "सीलमपुर",                    "zone": "Shahdara South", "lat": 28.670200, "lng": 77.268500 },
+    { "id": "jafrabad",       "name": "Jafrabad",                         "name_hi": "जाफ़राबाद",                  "zone": "Shahdara North", "lat": 28.682200, "lng": 77.274000 },
+    { "id": "mustafabad",     "name": "Mustafabad",                       "name_hi": "मुस्तफ़ाबाद",                 "zone": "Shahdara North", "lat": 28.713000, "lng": 77.277000 },
+    { "id": "shastri_park",   "name": "Shastri Park",                     "name_hi": "शास्त्री पार्क",               "zone": "Shahdara South", "lat": 28.673000, "lng": 77.254000 },
+    { "id": "welcome",        "name": "Welcome",                          "name_hi": "वेलकम",                      "zone": "Shahdara North", "lat": 28.673500, "lng": 77.277500 },
+    { "id": "krishna_nagar",  "name": "Krishna Nagar",                    "name_hi": "कृष्णा नगर",                  "zone": "Shahdara South", "lat": 28.656000, "lng": 77.280000 },
+    { "id": "chandni_chowk",  "name": "Chandni Chowk (Bhagirath Palace)", "name_hi": "चांदनी चौक (भगीरथ पैलेस)",    "zone": "City SP",        "lat": 28.656000, "lng": 77.231000 },
+    { "id": "nehru_place",    "name": "Nehru Place",                      "name_hi": "नेहरू प्लेस",                  "zone": "South",          "lat": 28.549000, "lng": 77.253000 }
+  ]
+}

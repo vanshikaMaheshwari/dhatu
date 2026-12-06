@@ -1,0 +1,152 @@
+{
+  "app": {
+    "name": "Dhatu",
+    "tagline": "Fair price. Safe handling. Verified record.",
+    "intro": "Dhatu helps e-waste collectors get a fair price, handle devices safely, and sell to registered recyclers with a verified record of every lot."
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back",
+    "signOut": "Sign out",
+    "language": "Language",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop reading",
+    "comingSoon": "Coming in the next update",
+    "save": "Save",
+    "rupees": "₹{{value}}",
+    "battery": "Battery"
+  },
+  "roles": {
+    "worker": "E-waste collector",
+    "recycler": "Registered recycler",
+    "repairer": "Repairer",
+    "officer": "City officer",
+    "auditor": "Auditor"
+  },
+  "landing": {
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "who": "Who is Dhatu for?",
+    "forWorker": "Kabadiwalas and collectors: know the fair price before you sell.",
+    "forRecycler": "Registered recyclers: buy traceable lots for EPR reporting.",
+    "forCity": "Cities: see where e-waste goes, ward by ward."
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "noAccount": "New here?",
+    "createAccount": "Create an account",
+    "haveAccount": "Already have an account?",
+    "tryDemo": "Try a demo account",
+    "demoNote": "Demo data resets every time you sign in.",
+    "signUpTitle": "Create account",
+    "iAm": "I am…",
+    "asWorker": "I collect or sell e-waste",
+    "asRecycler": "I run a registered recycler or refurbisher",
+    "asRepairer": "I repair devices",
+    "name": "Your name",
+    "phone": "Phone (optional)",
+    "orgName": "Business name",
+    "cpcb": "CPCB registration number",
+    "kindRecycler": "Recycler",
+    "kindRefurbisher": "Refurbisher",
+    "acceptsBatteries": "We accept lithium batteries",
+    "create": "Create account",
+    "creating": "Creating…",
+    "checkEmail": "Account created. Check your email to confirm, then sign in.",
+    "pendingNote": "An auditor will verify your registration before you can buy lots.",
+    "created": "Account created."
+  },
+  "worker": {
+    "hello": "Namaste, {{name}}",
+    "sell": "Sell e-waste",
+    "myLots": "My lots",
+    "noLots": "No lots yet. Tap “Sell e-waste” to add your first one.",
+    "record": "Verified record",
+    "soldFor": "Sold for",
+    "fairPrice": "Fair price"
+  },
+  "status": {
+    "listed": "Listed",
+    "sold": "Sold",
+    "in_repair": "In repair",
+    "refurbished": "Refurbished",
+    "cancelled": "Cancelled",
+    "pending": "Waiting for verification",
+    "approved": "Verified",
+    "rejected": "Not approved"
+  },
+  "route": {
+    "reuse": "Reuse",
+    "repair": "Repair",
+    "refurbish": "Refurbish",
+    "recycle": "Recycle"
+  },
+  "recycler": {
+    "title": "Lots for sale",
+    "pending": "Your registration is waiting for an auditor. You can bid once it is verified.",
+    "rejected": "Your registration was not approved. Contact the auditor team.",
+    "batteries": "Accepts batteries",
+    "noLots": "No lots are listed for you right now. Check back soon.",
+    "colLot": "Lot",
+    "colWard": "Ward",
+    "colWeight": "Weight (kg)",
+    "colEstimate": "Fair estimate",
+    "colListed": "Listed",
+    "colRecord": "Tamper-evident record",
+    "biddingSoon": "Bidding opens in the next update."
+  },
+  "repairer": {
+    "title": "Repair jobs",
+    "noJobs": "No repair jobs yet. Repairable lots will appear here."
+  },
+  "officer": {
+    "title": "City dashboard",
+    "trades": "Trades recorded",
+    "value": "Value paid to workers",
+    "kg": "Kg sold to registered buyers",
+    "mapSoon": "Ward map, outcomes and citizen reports arrive in the next update.",
+    "openReports": "Open citizen reports"
+  },
+  "auditor": {
+    "title": "Auditor desk",
+    "openFlags": "Open flags",
+    "pendingBusinesses": "Businesses waiting for verification",
+    "noPending": "Nobody is waiting for verification.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "type": "Type",
+    "actions": "Actions"
+  },
+  "setup": {
+    "title": "Supabase is not connected",
+    "body": "Copy .env.example to .env, add your Supabase URL and anon key, then restart the dev server."
+  },
+  "errors": {
+    "DH001": "That bid is below the minimum (80% of the fair price). Raise your bid.",
+    "DH002": "Only verified recyclers can do this. Wait for verification.",
+    "DH003": "This lot is no longer available.",
+    "DH004": "Your account cannot do this.",
+    "DH005": "Some details look wrong. Check and try again.",
+    "DH006": "Too many reports from this device. Try again in an hour.",
+    "DH007": "This only works for demo accounts.",
+    "DH008": "You cannot bid on your own lot.",
+    "invalidLogin": "Email or password is wrong. Check and try again.",
+    "emailTaken": "This email already has an account. Sign in instead.",
+    "weakPassword": "Use a password with at least 8 characters.",
+    "network": "No internet connection. Check your network and try again.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "flags": {
+    "duplicate_photo": "Duplicate photo",
+    "weight_outlier": "Unusual weight",
+    "gps_far": "Far from usual area",
+    "incomplete_checklist": "Safety checklist incomplete"
+  }
+}

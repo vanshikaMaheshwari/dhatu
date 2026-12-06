@@ -1,0 +1,42 @@
+{
+  "_label": "ESTIMATE. Placeholder factors for demonstration. Every 'source' marked TODO must be replaced with a cited source before these numbers are used publicly. These are NOT carbon credits.",
+  "last_updated": "2026-12-07",
+  "method": "materials_recovered_kg = lot weight x composition share per material. CO2e avoided (kg) = sum(material kg x factor), counted only for lots sold to a registered recycler or refurbisher. Reuse/refurbish lots also count avoided manufacture of a new device.",
+  "composition": {
+    "_unit": "kg of material per kg of device",
+    "_source": "TODO: replace with measured or published composition data",
+    "phone":           { "pcb_high": 0.25, "plastic": 0.20, "glass": 0.15, "aluminium": 0.10, "steel": 0.05, "battery_li": 0.20, "copper": 0.05 },
+    "feature_phone":   { "pcb_high": 0.20, "plastic": 0.45, "glass": 0.05, "steel": 0.05, "battery_li": 0.20, "copper": 0.05 },
+    "tablet":          { "pcb_high": 0.15, "glass": 0.25, "aluminium": 0.20, "battery_li": 0.25, "plastic": 0.10, "copper": 0.05 },
+    "laptop":          { "pcb_high": 0.12, "plastic": 0.30, "aluminium": 0.10, "steel": 0.15, "battery_li": 0.12, "glass": 0.10, "copper": 0.06 },
+    "desktop_pc":      { "steel": 0.55, "plastic": 0.10, "aluminium": 0.08, "pcb_low": 0.10, "pcb_high": 0.03, "copper": 0.07 },
+    "charger":         { "plastic": 0.50, "copper": 0.20, "pcb_low": 0.15, "steel": 0.10 },
+    "battery_li":      { "battery_li": 1.00 },
+    "cable":           { "copper": 0.40, "plastic": 0.60 },
+    "small_appliance": { "steel": 0.35, "plastic": 0.35, "copper": 0.12, "aluminium": 0.05, "pcb_low": 0.05 },
+    "crt_tv":          { "lead_glass": 0.55, "plastic": 0.20, "steel": 0.10, "copper": 0.07, "pcb_low": 0.05 }
+  },
+  "co2e_avoided_per_kg": {
+    "_unit": "kg CO2e avoided per kg of material recovered, vs virgin production",
+    "copper":     { "value": 2.5, "source": "TODO" },
+    "aluminium":  { "value": 8.0, "source": "TODO" },
+    "steel":      { "value": 1.5, "source": "TODO" },
+    "plastic":    { "value": 1.2, "source": "TODO" },
+    "glass":      { "value": 0.3, "source": "TODO" },
+    "pcb_high":   { "value": 3.0, "source": "TODO" },
+    "pcb_low":    { "value": 1.5, "source": "TODO" },
+    "battery_li": { "value": 2.0, "source": "TODO" },
+    "lead_glass": { "value": 0.0, "source": "TODO" }
+  },
+  "reuse_avoided_manufacture_co2e_kg": {
+    "_unit": "kg CO2e of manufacturing avoided per device reused or refurbished",
+    "_source": "TODO",
+    "phone": 50,
+    "feature_phone": 10,
+    "tablet": 90,
+    "laptop": 250,
+    "desktop_pc": 300,
+    "charger": 2,
+    "small_appliance": 20
+  }
+}

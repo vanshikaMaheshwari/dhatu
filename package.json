@@ -1,0 +1,49 @@
+{
+  "name": "dhatu",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Dhatu: fair prices and safe handling for India's e-waste workers. A bridge from the informal to the formal sector.",
+  "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ci": "cross-env CI=true vitest run",
+    "gen:seed": "tsx scripts/gen-seed-sql.ts",
+    "db:link": "supabase link",
+    "db:push": "supabase db push",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/noto-sans": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tabler/icons-react": "^3.55.0",
+    "i18next": "^25.10.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^15.7.4",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.16",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.6.1",
+    "supabase": "^3.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.8",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
