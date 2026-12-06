@@ -14,6 +14,9 @@ import { RepairerHome } from './features/repairer/RepairerHome';
 import { OfficerHome } from './features/city/OfficerHome';
 import { AuditorHome } from './features/auditor/AuditorHome';
 import { SellFlow } from './features/worker/sell/SellFlow';
+import { LotDetail } from './features/worker/LotDetail';
+import { RecyclerLot } from './features/recycler/RecyclerLot';
+import { RecyclerPurchases } from './features/recycler/RecyclerPurchases';
 
 function NotConfigured() {
   const { t } = useTranslation();
@@ -64,7 +67,10 @@ export default function App() {
 
           <Route path="/worker" element={<RequireRole role="worker"><WorkerHome /></RequireRole>} />
           <Route path="/worker/sell" element={<RequireRole role="worker"><SellFlow /></RequireRole>} />
+          <Route path="/worker/lots/:id" element={<RequireRole role="worker"><LotDetail /></RequireRole>} />
           <Route path="/recycler" element={<RequireRole role="recycler"><RecyclerHome /></RequireRole>} />
+          <Route path="/recycler/lots/:id" element={<RequireRole role="recycler"><RecyclerLot /></RequireRole>} />
+          <Route path="/recycler/purchases" element={<RequireRole role="recycler"><RecyclerPurchases /></RequireRole>} />
           <Route path="/repairer" element={<RequireRole role="repairer"><RepairerHome /></RequireRole>} />
           <Route path="/city" element={<RequireRole role="officer"><OfficerHome /></RequireRole>} />
           <Route path="/auditor" element={<RequireRole role="auditor"><AuditorHome /></RequireRole>} />

@@ -47,11 +47,12 @@ export function WorkerHome() {
       {lots.data && lots.data.length === 0 && <div className="info">{t('worker.noLots')}</div>}
       <div className="stack">
         {lots.data?.map((lot) => (
-          <LotTicket
-            key={lot.id}
-            lot={lot}
-            categoryName={localName(categories.data?.find((c) => c.slug === lot.category), lot.category)}
-          />
+          <Link key={lot.id} to={`/worker/lots/${lot.id}`} className="ticket-link">
+            <LotTicket
+              lot={lot}
+              categoryName={localName(categories.data?.find((c) => c.slug === lot.category), lot.category)}
+            />
+          </Link>
         ))}
       </div>
     </Screen>

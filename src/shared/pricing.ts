@@ -111,5 +111,5 @@ export function recommendRoute(cat: CategoryInfo, isWorking: boolean, isRepairab
 
 /** Minimum allowed bid (server enforces the same rule). */
 export function minimumBid(fairEstimateInr: number, minBidRatio = 0.8): number {
-  return Math.ceil(Number((fairEstimateInr * minBidRatio).toFixed(6)));
+  return Math.max(1, Math.ceil(Number((fairEstimateInr * minBidRatio).toFixed(6))));
 }

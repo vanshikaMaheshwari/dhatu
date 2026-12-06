@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { as, createSeededDb, type SeededDb } from './harness';
 import { buildReferenceSql, REFERENCE_MIGRATION } from '../../scripts/reference-sql';
-import { estimatePrice, recommendRoute, type Condition, type PricingTables } from '../../src/shared/pricing';
+import { estimatePrice, minimumBid, recommendRoute, type Condition, type PricingTables } from '../../src/shared/pricing';
 import { pricingTablesFromRows, type ReferenceRows } from '../../src/shared/db-tables';
 import { requiredChecklist } from '../../src/shared/safety';
 import { verifyAllChains, type ChainedLot } from '../../src/shared/hashchain';
@@ -135,5 +135,14 @@ describe('tamper-evident record: SQL hashes verify in TS', () => {
     const lots = (await s.db.query<ChainedLot>(`select ${lotCols} from lots where seller_id = $1`, [victim.seller_id])).rows;
     const r = (await verifyAllChains(lots)).get(victim.seller_id)!;
     expect(r).toMatchObject({ ok: false, broken: { chainSeq: 2, reason: 'hash_mismatch' } });
+  });
+});
+
+describe('bid floor: SQL min_bid_for == TS minimumBid', () => {
+  it('matches across awkward amounts', async () => {
+    const amounts = [0, 0.5, 1, 1.25, 41, 99.99, 1050, 1234.56, 52500, 74999.99, 1000000];
+    const rows = (await s.db.query<{ f: string; m: string }>(
+      'select f::text, min_bid_for(f)::text m from unnest($1::numeric[]) f', [amounts])).rows;
+    for (const r of rows) expect([r.f, Number(r.m)]).toEqual([r.f, minimumBid(Number(r.f))]);
   });
 });

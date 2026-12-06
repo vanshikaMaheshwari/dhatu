@@ -348,3 +348,19 @@ table.data .num { text-align: right; }
 .method table { width: 100%; border-collapse: collapse; }
 .method td { padding: 4px 0; border-bottom: 1px solid var(--marigold-soft); }
 .hash-full { font: 600 13px ui-monospace, 'Cascadia Mono', Consolas, monospace; word-break: break-all; background: var(--green-soft); border: 2px dashed var(--green); border-radius: 8px; padding: 8px; color: var(--green); }
+
+/* ---------------------------------------------------------------- trading (milestone 3) */
+.ticket-link { color: inherit; text-decoration: none; display: block; border-radius: var(--radius); }
+.ticket-link:hover .ticket { background: var(--green-soft); }
+.tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--ink); margin-bottom: 4px; flex-wrap: wrap; }
+.tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 8px 14px;
+  border: 2px solid var(--ink); border-bottom: none; border-radius: 10px 10px 0 0;
+  color: var(--ink); text-decoration: none; font-weight: 600; background: var(--paper);
+}
+.tab[aria-current='page'] { background: var(--green); color: var(--green-soft); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); border-radius: 8px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.bid-form .input { font: 700 24px var(--font-display); }

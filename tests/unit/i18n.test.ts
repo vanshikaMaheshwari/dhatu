@@ -3,6 +3,15 @@ import en from '../../src/i18n/en.json';
 import hi from '../../src/i18n/hi.json';
 import categories from '../../src/config/categories.json';
 import { requiredChecklist } from '../../src/shared/safety';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const srcDir = resolve(__dirname, '../../src');
+const sourceFiles = (dir: string): string[] =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? sourceFiles(p) : /\.tsx?$/.test(f) ? [p] : [];
+  });
 
 type Tree = { [k: string]: string | Tree };
 const keys = (o: Tree, p = ''): string[] =>
@@ -15,7 +24,7 @@ describe('translations', () => {
   });
 
   it('Hindi strings are actually Hindi (contain Devanagari) for worker-facing copy', () => {
-    for (const ns of ['sell', 'safety', 'worker']) {
+    for (const ns of ['sell', 'safety', 'worker', 'lot']) {
       for (const k of keys((hi as Tree)[ns] as Tree)) {
         expect([ns, k, /[ऀ-ॿ]/.test(String(get(hi as Tree, `${ns}.${k}`)))]).toEqual([ns, k, true]);
       }
@@ -34,5 +43,17 @@ describe('translations', () => {
   it('never calls the record a "blockchain"', () => {
     expect(JSON.stringify(en).toLowerCase()).not.toContain('blockchain');
     expect(JSON.stringify(hi).toLowerCase()).not.toContain('blockchain');
+  });
+
+  it('every literal t(\'…\') / k="…" key used in the code exists in English and Hindi', () => {
+    const used = new Set<string>();
+    for (const f of sourceFiles(srcDir)) {
+      const code = readFileSync(f, 'utf8');
+      for (const m of code.matchAll(/\bt\(\s*'([a-zA-Z0-9_]+\.[a-zA-Z0-9_.]+)'/g)) used.add(m[1]);
+      for (const m of code.matchAll(/\bk="([a-zA-Z0-9_]+\.[a-zA-Z0-9_.]+)"/g)) used.add(m[1]);
+    }
+    expect(used.size).toBeGreaterThan(50);
+    const missing = [...used].filter((k) => typeof get(en as Tree, k) !== 'string' || typeof get(hi as Tree, k) !== 'string');
+    expect(missing).toEqual([]);
   });
 });

@@ -74,7 +74,7 @@ tests/         unit/ (pricing, hash chain) and db/ (RLS, SQL<->TS parity, demo r
 
 ## Setup (local)
 
-Requirements: **Node 20** (see `.nvmrc`) and a free [Supabase](https://supabase.com) project. Docker is **not** needed.
+Requirements: **Node 22 LTS** (see `.nvmrc`) and a free [Supabase](https://supabase.com) project. Docker is **not** needed.
 
 1. **Install.**
    ```
@@ -114,6 +114,12 @@ The database tests run our real migrations inside **PGlite** (Postgres compiled 
 | `tests/db/parity.test.ts` | SQL and TS agree on 300+ pricing cases, routes, checklists and record hashes; seeded chains verify; reference migration is up to date |
 | `tests/db/rls.test.ts` | per-role access: anon, worker, recyclers (battery / no battery / pending), refurbisher, officer, auditor; no privilege escalation at signup |
 | `tests/db/demo-reset.test.ts` | demo data resets on login without breaking the hash chain |
+| `tests/db/create-lot.test.ts` | the sell flow's `create_lot()`: server-computed price and route, ward from GPS, battery/cable tagging, input validation |
+| `tests/db/trading.test.ts` | 80% floor enforced server-side (and tunable), only approved buyers bid, battery visibility, refurbishers first, accept/withdraw, fallback buyer timing, receipts private to buyer and seller, EPR export, demo reset after trading |
+| `tests/unit/device-id.test.ts` | OCR text to model matching, look-alike characters, `identifyDevice()` interface |
+| `tests/unit/csv.test.ts` | EPR CSV columns, RFC 4180 quoting, spreadsheet formula-injection guard |
+| `tests/unit/receipt.test.ts` | receipt content, IST time, hazardous / unburnt-cable lines, safe fallback for text the PDF font cannot draw |
+| `tests/unit/i18n.test.ts` | English and Hindi have the same keys; every key used in code exists; worker copy is really Hindi |
 
 ### Changing reference data (prices, factors, models)
 
@@ -121,9 +127,21 @@ Edit the JSON in `src/config/`, then run `npm run gen:seed`. This regenerates `s
 
 ## Deploy
 
-- **Backend:** follow steps 2 to 6 above against the production Supabase project.
-- **Frontend (Vercel):** import the GitHub repo. The framework (Vite) is detected; `vercel.json` handles the SPA rewrites. Add these environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_PASSWORD`. Do **not** add the service-role key to the frontend. Deploy.
-- In Supabase, under *Authentication → URL Configuration*, set the Site URL to the Vercel URL.
+Anyone on the team can deploy from the GitHub organisation repo. Use a **separate** Supabase project for the public demo (seeding wipes trading data).
+
+**1. Backend (Supabase)**
+1. Create the project and follow *Setup* steps 2 to 6 above against it (`db:link`, `db:push`, `seed`).
+2. *Authentication → URL Configuration*: set **Site URL** to the frontend URL from step 2 (and add it to *Redirect URLs*).
+
+**2. Frontend (Vercel)**
+1. *Add New → Project*, import the repo. Vite is detected; `vercel.json` sets the build command, output folder and SPA rewrites.
+2. Node version: Vercel reads `engines.node` (22.x) from `package.json`.
+3. Environment variables (Production and Preview): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_PASSWORD`. **Never** add `SUPABASE_SERVICE_ROLE_KEY` here: anything prefixed `VITE_` ends up in the browser, and the service key is only for `npm run seed` on a teammate's machine.
+4. Deploy. Every push to the main branch redeploys; pull requests get preview URLs.
+
+Netlify works the same way (build `npm run build`, publish `dist`, add a `/* /index.html 200` redirect).
+
+**3. Smoke test** after each deploy: log in as the demo worker, open a listed lot, accept the best offer, download the receipt; log in as the demo recycler and export the EPR CSV.
 
 ## Demo accounts
 
@@ -144,9 +162,10 @@ The seed also adds 11 fictional background workers and 6 fictional businesses (a
 - **Prices are SAMPLE DATA.** Buyback prices, metal rates and the scrap value share are illustrative placeholders, not market rates.
 - **Impact figures are ESTIMATES.** Material composition and CO2e factors are placeholders, and every `source` is marked `TODO`. They are not carbon credits.
 - **Safety content needs expert review** by occupational-health specialists before field use. Dhatu deliberately covers safe handling and pre-sorting only, never dismantling.
-- **No real payments.** "Sold" records an agreed price; money moves outside the app.
+- **No real payments.** Accepting an offer records the sale and the receipt; the buyer pays the worker on pickup, outside the app.
 - **OCR accuracy is limited.** The model-code table needs verification against real device labels, and the worker always confirms or edits the suggestion.
 - **Ward locations are approximate centre points**, not official boundaries.
 - **Demo accounts are shared.** Two people using the same demo account at once will reset each other's data, and a demo user could change the shared password (re-run `npm run seed` to restore it).
 - **Tail truncation:** a hash chain can't, on its own, detect deletion of a seller's most recent lot. Anchoring chain heads externally (for example, in periodic signed exports) is future work.
 - **Raw API errors:** our functions only raise friendly codes, but an unexpected platform error could still reach the browser's network tab. The UI never displays it.
+- **Receipts are in English.** jsPDF's built-in fonts cannot draw Devanagari, so the PDF uses English and "Rs."; names in other scripts are replaced by "Dhatu worker" plus a short ID. The app screens are fully Hindi.
