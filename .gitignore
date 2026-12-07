@@ -11,3 +11,7 @@ supabase/.branches
 coverage
 *.log
 .DS_Store
+
+# Local assistant files (kept on this machine, not in the repo)
+CLAUDE.md
+.claude/

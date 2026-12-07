@@ -127,7 +127,7 @@ Edit the JSON in `src/config/`, then run `npm run gen:seed`. This regenerates `s
 
 ## Deploy
 
-Anyone on the team can deploy from the GitHub organisation repo. Use a **separate** Supabase project for the public demo (seeding wipes trading data).
+The code lives at [github.com/vanshikaMaheshwari/dhatu](https://github.com/vanshikaMaheshwari/dhatu). Teammates added as collaborators (*Settings → Collaborators*) can push and deploy. Use a **separate** Supabase project for the public demo (seeding wipes trading data).
 
 **1. Backend (Supabase)**
 1. Create the project and follow *Setup* steps 2 to 6 above against it (`db:link`, `db:push`, `seed`).
