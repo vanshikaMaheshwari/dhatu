@@ -20,9 +20,11 @@ export function errorKey(err: unknown): string {
     return 'errors.emailTaken';
   }
   if (code === 'weak_password' || /password should/i.test(msg)) return 'errors.weakPassword';
-  if ((typeof navigator !== 'undefined' && !navigator.onLine) || /failed to fetch|network/i.test(msg)) {
-    return 'errors.network';
-  }
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  if (offline) return 'errors.network';
+  // Online but the request never got an answer: the Dhatu server is unreachable
+  // (wrong URL in .env, project paused or down), not the user's internet.
+  if (/failed to fetch|network|load failed|fetch failed/i.test(msg)) return 'errors.server';
   return 'errors.generic';
 }
 

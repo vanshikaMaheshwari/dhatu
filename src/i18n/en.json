@@ -176,7 +176,8 @@
     "emailTaken": "This email already has an account. Sign in instead.",
     "weakPassword": "Use a password with at least 8 characters.",
     "network": "No internet connection. Check your network and try again.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "server": "Can't reach the Dhatu server. Try again in a minute."
   },
   "flags": {
     "duplicate_photo": "Duplicate photo",

@@ -86,7 +86,7 @@ Requirements: **Node 22 LTS** (see `.nvmrc`) and a free [Supabase](https://supab
 5. **Push the database.** This applies schema, RLS, functions, reference data and storage buckets.
    ```
    npx supabase login
-   npx supabase link --project-ref YOUR-PROJECT-REF
+   npx supabase link --project-ref YOUR-PROJECT-REF   # the Project ID in Project Settings → General
    npm run db:push
    ```
 6. **Seed the demo world.** This creates the demo accounts and Delhi data. It **wipes lots, bids, trades, reports and pickups**, so only run it on a demo project.

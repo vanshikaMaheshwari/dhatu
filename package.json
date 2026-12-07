@@ -17,7 +17,7 @@
     "test:ci": "cross-env CI=true vitest run",
     "gen:seed": "tsx scripts/gen-seed-sql.ts",
     "db:link": "supabase link",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
