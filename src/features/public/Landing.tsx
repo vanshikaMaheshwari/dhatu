@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { IconBuildingCommunity, IconBuildingFactory2, IconLogin, IconRecycle, IconUserPlus } from '@tabler/icons-react';
+import { IconBuildingCommunity, IconBuildingFactory2, IconFlame, IconLogin, IconRecycle, IconUserPlus } from '@tabler/icons-react';
 import { Screen } from '../../components/Screen';
 import { Bi } from '../../components/Bi';
 
@@ -42,6 +42,13 @@ export function Landing() {
           <span>{t('landing.forCity')}</span>
         </li>
       </ul>
+      <Link to="/report" className="choice">
+        <span className="icon-tile" aria-hidden="true" style={{ background: 'var(--red-soft)', color: 'var(--red)' }}><IconFlame size={28} /></span>
+        <span className="stack" style={{ gap: 2 }}>
+          <Bi k="landing.report" />
+          <span className="helper">{t('landing.reportHelp')}</span>
+        </span>
+      </Link>
     </Screen>
   );
 }

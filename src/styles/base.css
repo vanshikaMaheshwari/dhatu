@@ -318,7 +318,7 @@ table.data td { padding: 8px 10px; vertical-align: top; }
 table.data tbody tr:nth-child(even) { background: var(--marigold-soft); }
 table.data .num { text-align: right; }
 
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .kpi { border: var(--outline-data) solid var(--ink); border-radius: var(--radius); padding: 12px; }
 .kpi .value { font: 700 28px var(--font-display); line-height: 1.1; }
 .kpi .label { font-size: var(--fs-helper); color: var(--muted); }
@@ -378,3 +378,41 @@ table.data .num { text-align: right; }
 .badge-earned .badge-icon { background: var(--marigold-deep); border-color: var(--ink); color: var(--ink); }
 .badge-status { font-weight: 600; font-size: var(--fs-helper); }
 .badge-earned .badge-status { color: var(--green); }
+
+/* ---------------------------------------------------------------- city (milestone 5) */
+.city-map { width: 100%; border: var(--outline-data) solid var(--ink); border-radius: var(--radius); z-index: 0; }
+.leaflet-container { font-family: var(--font-body); }
+.map-pin span { display: block; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.map-pin-red span { background: var(--red); }
+.map-pin-muted span { background: var(--paper); border-color: var(--muted); border-style: dashed; }
+.map-pin-ink span { background: var(--marigold); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--fs-helper); align-items: center; }
+.map-legend .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--green); background: var(--green-soft); vertical-align: -2px; margin-right: 4px; }
+.map-legend .pin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); margin-right: 6px; }
+.map-legend .pin-muted { background: var(--paper); border-color: var(--muted); border-style: dashed; }
+
+.stacked-bar { display: flex; height: 28px; border: var(--outline-data) solid var(--ink); border-radius: 8px; overflow: hidden; }
+.seg, .swatch { display: inline-block; }
+.seg + .seg { border-left: 2px solid var(--ink); }
+.swatch { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 4px; flex: none; }
+.out-repaired { background: var(--green); }
+.out-recycled { background: var(--green-soft); }
+.out-unresolved { background: var(--muted); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.legend li { display: flex; gap: 6px; align-items: center; }
+
+.chart { width: 100%; height: auto; }
+.chart .grid { stroke: var(--marigold-soft); stroke-width: 1; }
+.chart .tick { font-size: 11px; fill: var(--muted); font-family: var(--font-body); }
+.chart .bar { fill: var(--green); }
+.hbars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hbars li { display: grid; grid-template-columns: minmax(110px, 1.2fr) 3fr minmax(70px, auto); gap: 8px; align-items: center; }
+.hbar-track { height: 14px; background: var(--paper); border: 1px solid var(--muted); border-radius: 4px; overflow: hidden; }
+.hbar-fill { display: block; height: 100%; background: var(--green); }
+.hbar-top { background: var(--marigold-deep); }
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.seg-btns { display: inline-flex; border: var(--outline-data) solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.seg-btns button { min-height: 40px; padding: 4px 14px; border: 0; background: var(--paper); font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; }
+.seg-btns button + button { border-left: 2px solid var(--ink); }
+.seg-btns button[aria-pressed='true'] { background: var(--green); color: var(--green-soft); }
+.report-photo { max-width: 100%; max-height: 220px; border: 2px solid var(--ink); border-radius: 8px; }

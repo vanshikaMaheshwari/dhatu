@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AuthProvider, HOME_BY_ROLE, useAuth, type Role } from './lib/auth';
@@ -11,13 +11,17 @@ import { SignupPage } from './features/auth/SignupPage';
 import { WorkerHome } from './features/worker/WorkerHome';
 import { RecyclerHome } from './features/recycler/RecyclerHome';
 import { RepairerHome } from './features/repairer/RepairerHome';
-import { OfficerHome } from './features/city/OfficerHome';
 import { AuditorHome } from './features/auditor/AuditorHome';
 import { SellFlow } from './features/worker/sell/SellFlow';
 import { LotDetail } from './features/worker/LotDetail';
 import { WorkerImpact } from './features/worker/WorkerImpact';
 import { RecyclerLot } from './features/recycler/RecyclerLot';
 import { RecyclerPurchases } from './features/recycler/RecyclerPurchases';
+
+// The map screens load Leaflet on demand so worker phones never download it.
+const OfficerHome = lazy(() => import('./features/city/OfficerHome').then((m) => ({ default: m.OfficerHome })));
+const ReportPage = lazy(() => import('./features/public/ReportPage').then((m) => ({ default: m.ReportPage })));
+const lazyPage = (node: ReactNode) => <Suspense fallback={<Loading />}>{node}</Suspense>;
 
 function NotConfigured() {
   const { t } = useTranslation();
@@ -65,6 +69,7 @@ export default function App() {
           <Route path="/" element={<PublicOnly><Landing /></PublicOnly>} />
           <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
           <Route path="/signup" element={<PublicOnly><SignupPage /></PublicOnly>} />
+          <Route path="/report" element={lazyPage(<ReportPage />)} />
 
           <Route path="/worker" element={<RequireRole role="worker"><WorkerHome /></RequireRole>} />
           <Route path="/worker/sell" element={<RequireRole role="worker"><SellFlow /></RequireRole>} />
@@ -74,7 +79,7 @@ export default function App() {
           <Route path="/recycler/lots/:id" element={<RequireRole role="recycler"><RecyclerLot /></RequireRole>} />
           <Route path="/recycler/purchases" element={<RequireRole role="recycler"><RecyclerPurchases /></RequireRole>} />
           <Route path="/repairer" element={<RequireRole role="repairer"><RepairerHome /></RequireRole>} />
-          <Route path="/city" element={<RequireRole role="officer"><OfficerHome /></RequireRole>} />
+          <Route path="/city" element={<RequireRole role="officer">{lazyPage(<OfficerHome />)}</RequireRole>} />
           <Route path="/auditor" element={<RequireRole role="auditor"><AuditorHome /></RequireRole>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />

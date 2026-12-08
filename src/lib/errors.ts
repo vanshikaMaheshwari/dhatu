@@ -1,6 +1,6 @@
 // Never show raw database or API errors to users. Map them to a short,
 // translated message that says what happened and what to do. Our database
-// functions raise custom SQLSTATE codes DH001..DH008 for expected failures.
+// functions raise custom SQLSTATE codes DH001..DH009 for expected failures.
 
 interface ErrorLike {
   code?: string;

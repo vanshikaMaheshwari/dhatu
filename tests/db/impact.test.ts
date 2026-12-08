@@ -16,7 +16,7 @@ const superq = async <R = Row>(sql: string, params: unknown[] = []) => (await s.
 const rpc = (user: string, sql: string, params: unknown[] = []) =>
   as(s.db, 'authenticated', user, async (tx) => (await tx.query<{ r: Row }>(`select ${sql} r`, params))[0]?.r);
 
-const num = (o: Record<string, unknown>) =>
+const num = (o: Record<string, unknown>): Record<string, unknown> =>
   Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'object' && v ? num(v as Row) : typeof v === 'string' && !Number.isNaN(Number(v)) ? Number(v) : v]));
 
 beforeAll(async () => {
