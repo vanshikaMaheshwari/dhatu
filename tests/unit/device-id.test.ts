@@ -51,6 +51,8 @@ describe('matchDeviceText: category hints when the model is unknown', () => {
     ['Li-ion Battery 3.85V 4500mAh', 'battery_li'],
     ['Travel Adapter INPUT 100-240V OUTPUT 5V 2A', 'charger'],
     ['Notebook PC  Model X515', 'laptop'],
+    ['FR PVC INSULATED COPPER CABLE 1.5 SQ.MM', 'cable'],
+    ['1100V multi-strand wire 2.5 sq mm', 'cable'],
   ])('%s -> %s', (text, category) => {
     expect(matchDeviceText(text, models)).toMatchObject({ category, model: null, confidence: 0.4 });
   });

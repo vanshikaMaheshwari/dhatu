@@ -57,6 +57,8 @@ const CATEGORY_HINTS: { category: string; re: RegExp }[] = [
   { category: 'crt_tv', re: /\b(crt|picture tube|colou?r television)\b/i },
   { category: 'small_appliance', re: /\b(mixer|grinder|ceiling fan|table fan|iron|kettle|toaster)\b/i },
   { category: 'phone', re: /\b(imei|android|smartphone|model number|galaxy|iphone|redmi|realme|vivo|oppo|oneplus)\b/i },
+  // Printed cable jackets, e.g. "FR PVC INSULATED COPPER CABLE 1.5 SQ.MM"
+  { category: 'cable', re: /\b(cables?|wires?|sq\.?\s?mm|copper conductor|insulated)\b/i },
 ];
 
 /**
