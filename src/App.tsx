@@ -15,6 +15,7 @@ import { OfficerHome } from './features/city/OfficerHome';
 import { AuditorHome } from './features/auditor/AuditorHome';
 import { SellFlow } from './features/worker/sell/SellFlow';
 import { LotDetail } from './features/worker/LotDetail';
+import { WorkerImpact } from './features/worker/WorkerImpact';
 import { RecyclerLot } from './features/recycler/RecyclerLot';
 import { RecyclerPurchases } from './features/recycler/RecyclerPurchases';
 
@@ -68,6 +69,7 @@ export default function App() {
           <Route path="/worker" element={<RequireRole role="worker"><WorkerHome /></RequireRole>} />
           <Route path="/worker/sell" element={<RequireRole role="worker"><SellFlow /></RequireRole>} />
           <Route path="/worker/lots/:id" element={<RequireRole role="worker"><LotDetail /></RequireRole>} />
+          <Route path="/worker/impact" element={<RequireRole role="worker"><WorkerImpact /></RequireRole>} />
           <Route path="/recycler" element={<RequireRole role="recycler"><RecyclerHome /></RequireRole>} />
           <Route path="/recycler/lots/:id" element={<RequireRole role="recycler"><RecyclerLot /></RequireRole>} />
           <Route path="/recycler/purchases" element={<RequireRole role="recycler"><RecyclerPurchases /></RequireRole>} />

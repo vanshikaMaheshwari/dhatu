@@ -246,6 +246,7 @@ begin
     ('report_rate_limit_per_hour', '5'::jsonb, 'Citizen reports allowed per device/IP per hour'),
     ('condition_factors', '{"good":1,"fair":0.7,"poor":0.45}'::jsonb, 'Resale price multiplier by condition (SAMPLE DATA)'),
     ('scrap_value_share', '0.7'::jsonb, 'SAMPLE ASSUMPTION: share of gross material value a registered recycler can pay after processing costs.'),
+    ('unburnt_cable_bonus_inr_per_kg', '15'::jsonb, 'SAMPLE ASSUMPTION: extra INR per kg added to the fair estimate for cable sold whole (unburnt), so selling intact pays better than burning it for copper. Part of the price the buyer pays.'),
     ('prices_last_updated', '"2026-12-07"'::jsonb, 'Date of the SAMPLE price tables'),
     ('reuse_avoided_manufacture_co2e_kg', '{"phone":50,"feature_phone":10,"tablet":90,"laptop":250,"desktop_pc":300,"charger":2,"small_appliance":20}'::jsonb, 'ESTIMATE: kg CO2e of manufacturing avoided per reused device (source TODO)')
   on conflict (key) do update set value = excluded.value, description = excluded.description;

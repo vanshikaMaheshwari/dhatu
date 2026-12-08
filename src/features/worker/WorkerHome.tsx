@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { IconCamera } from '@tabler/icons-react';
+import { IconAward, IconCamera, IconChevronRight } from '@tabler/icons-react';
 import { Screen } from '../../components/Screen';
 import { Bi } from '../../components/Bi';
 import { ErrorBox, Loading } from '../../components/States';
@@ -39,6 +39,14 @@ export function WorkerHome() {
       }
     >
       <h1>{t('worker.hello', { name: profile?.display_name ?? '' })}</h1>
+      <Link to="/worker/impact" className="choice">
+        <span className="icon-tile" aria-hidden="true"><IconAward size={28} /></span>
+        <span className="stack" style={{ gap: 2, flex: 1 }}>
+          <Bi k="worker.impact" />
+          <span className="helper">{t('worker.impactHelp')}</span>
+        </span>
+        <IconChevronRight size={26} aria-hidden="true" />
+      </Link>
       <h2>
         <Bi k="worker.myLots" />
       </h2>

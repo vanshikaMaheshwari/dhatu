@@ -5,6 +5,8 @@
   "condition_factors": { "good": 1.0, "fair": 0.7, "poor": 0.45 },
   "scrap_value_share": 0.7,
   "_scrap_value_share_note": "SAMPLE ASSUMPTION: share of gross material value a registered recycler can pay after processing costs.",
+  "unburnt_cable_bonus_inr_per_kg": 15,
+  "_unburnt_cable_bonus_note": "SAMPLE ASSUMPTION: extra INR per kg added to the fair estimate for cable sold whole (unburnt), so selling intact pays better than burning it for copper. Part of the price the buyer pays.",
   "material_rates": [
     { "material": "copper",     "name": "Copper",                               "inr_per_kg": 720 },
     { "material": "aluminium",  "name": "Aluminium",                            "inr_per_kg": 170 },

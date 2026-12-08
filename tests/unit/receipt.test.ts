@@ -25,11 +25,25 @@ describe('receipt content', () => {
     expect(value(base, 'Handling')).toBeUndefined();
   });
 
+  it('names the item once when the model is just the category', () => {
+    expect(value(base, 'Item')).toBe('Copper cable (Wires and cables)');
+    expect(value({ ...base, model_text: 'Wires and cables' }, 'Item')).toBe('Wires and cables');
+  });
+
   it('marks hazardous lots and the fallback method', () => {
     const r = { ...base, is_hazardous: true, method: 'fallback' as const, cable_unburnt_kg: 0 };
     expect(value(r, 'Handling')).toMatch(/Hazardous/);
     expect(value(r, 'How it was sold')).toBe('Sure buyer (fallback)');
     expect(value(r, 'Cable sold unburnt')).toBeUndefined();
+  });
+
+  it('shows the impact ESTIMATE: materials + CO2e when recycled, avoided manufacture when reused', () => {
+    const recycled = { ...base, impact: { label: 'ESTIMATE', basis: 'recycle', materials: { copper: '3.4' }, materials_kg: '8.500', co2e_kg: '14.62', cable_unburnt_kg: '8.5', battery_kg: 0 } };
+    expect(value(recycled, 'Impact (estimate)')).toBe('About 8.5 kg of materials recovered, 14.6 kg CO2e avoided');
+    const phone = { ...base, impact: { label: 'ESTIMATE', basis: 'reuse', materials: {}, materials_kg: 0.2, co2e_kg: 50, cable_unburnt_kg: 0, battery_kg: 0.04 } };
+    expect(value(phone, 'Impact (estimate)')).toMatch(/Device kept in use: about 50 kg CO2e/);
+    expect(value(phone, 'Battery handed over')).toMatch(/^0.04 kg of lithium cells/);
+    expect(value(base, 'Impact (estimate)')).toBeUndefined();
   });
 
   it('replaces text the PDF font cannot draw (e.g. Devanagari) with a fallback', () => {

@@ -69,6 +69,7 @@ export function buildReferenceSql(): string {
   ]);
   settings.push(['condition_factors', pricing.condition_factors, 'Resale price multiplier by condition (SAMPLE DATA)']);
   settings.push(['scrap_value_share', pricing.scrap_value_share, pricing._scrap_value_share_note]);
+  settings.push(['unburnt_cable_bonus_inr_per_kg', pricing.unburnt_cable_bonus_inr_per_kg, pricing._unburnt_cable_bonus_note]);
   settings.push(['prices_last_updated', pricing.last_updated, 'Date of the SAMPLE price tables']);
   settings.push(['reuse_avoided_manufacture_co2e_kg',
     Object.fromEntries(Object.entries(impact.reuse_avoided_manufacture_co2e_kg).filter(([k]) => !k.startsWith('_'))),

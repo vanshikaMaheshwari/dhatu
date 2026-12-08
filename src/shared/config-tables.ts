@@ -35,5 +35,6 @@ export function pricingTablesFromConfig(): PricingTables {
     materialRates,
     conditionFactors: pricingJson.condition_factors as Record<Condition, number>,
     scrapValueShare: pricingJson.scrap_value_share,
+    unburntCableBonusPerKg: pricingJson.unburnt_cable_bonus_inr_per_kg,
   };
 }

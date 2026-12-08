@@ -39,9 +39,19 @@ describe('estimatePrice: dead or non-reusable items use scrap value', () => {
     expect(r).toMatchObject({ estimateInr: 41, method: 'scrap' });
   });
 
-  it('prices cables by copper and plastic content', () => {
-    // 10 kg x (0.4 x 720 + 0.6 x 22) x 0.7 = 2108.4 -> 2108
-    expect(estimatePrice({ category: 'cable', isWorking: false, weightKg: 10 }, t).estimateInr).toBe(2108);
+  it('prices cables by copper and plastic content, plus the unburnt-cable bonus', () => {
+    // 10 kg x (0.4 x 720 + 0.6 x 22) x 0.7 = 2108.4, + 10 kg x Rs 15 bonus = 2258.4 -> 2258
+    const r = estimatePrice({ category: 'cable', isWorking: false, weightKg: 10 }, t);
+    expect(r.estimateInr).toBe(2258);
+    if (r.breakdown.kind !== 'scrap') throw new Error('expected scrap');
+    expect(r.breakdown.unburntBonusInr).toBe(150);
+  });
+
+  it('gives the unburnt bonus to cable only', () => {
+    const r = estimatePrice({ category: 'charger', isWorking: false, weightKg: 10 }, t);
+    if (r.breakdown.kind !== 'scrap') throw new Error('expected scrap');
+    expect(r.breakdown.unburntBonusInr).toBe(0);
+    expect(estimatePrice({ category: 'cable', isWorking: false, weightKg: 10 }, { ...t, unburntCableBonusPerKg: 0 }).estimateInr).toBe(2108);
   });
 
   it('never resells batteries even if they "work"', () => {

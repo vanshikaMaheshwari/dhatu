@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import {
   IconArrowRight, IconBattery2, IconCircleCheck, IconCircleX, IconMinus, IconPlus, IconRecycle, IconRefresh,
-  IconTool, IconQuestionMark, type Icon,
+  IconTool, IconQuestionMark, IconFlame, IconLeaf, type Icon,
 } from '@tabler/icons-react';
 import { Bi } from '../../../components/Bi';
 import { Warning } from '../../../components/States';
 import { estimatePrice, recommendRoute, type Condition, type Route } from '../../../shared/pricing';
 import { requiredChecklist } from '../../../shared/safety';
-import { formatInr } from '../../../lib/format';
+import { computeImpact } from '../../../shared/impact';
+import { formatInr, formatKg } from '../../../lib/format';
 import type { SellReference } from '../../../lib/pricingData';
 import { estimatedWeight, type Draft } from './draft';
 
@@ -95,6 +96,7 @@ export function PriceStep({ draft, update, ref_, onNext }: StepProps) {
   );
   const route = recommendRoute(cat, draft.isWorking === true, draft.isRepairable === true);
   const RouteIcon = ROUTE_ICON[route];
+  const impact = computeImpact({ category: cat.slug, route, weightKg: weight, quantity: draft.quantity }, ref_.impact);
 
   const setQty = (q: number) => {
     const quantity = Math.min(999, Math.max(1, q));
@@ -157,6 +159,16 @@ export function PriceStep({ draft, update, ref_, onNext }: StepProps) {
               ))}
               <tr>
                 <td colSpan={2}>{t('sell.scrapShare', { share: Math.round(price.breakdown.share * 100) })}</td>
+                <td className="num">{formatInr(price.breakdown.grossInr * price.breakdown.share)}</td>
+              </tr>
+              {price.breakdown.unburntBonusInr > 0 && (
+                <tr>
+                  <td colSpan={2}>{t('sell.unburntBonus')}</td>
+                  <td className="num">+ {formatInr(price.breakdown.unburntBonusInr)}</td>
+                </tr>
+              )}
+              <tr>
+                <td colSpan={2}>{t('sell.total')}</td>
                 <td className="num"><strong>{formatInr(price.estimateInr)}</strong></td>
               </tr>
             </tbody>
@@ -165,6 +177,13 @@ export function PriceStep({ draft, update, ref_, onNext }: StepProps) {
         <p className="helper">{t('sell.sampleData', { date: ref_.pricesUpdated })}</p>
       </details>
 
+      {cat.slug === 'cable' && (
+        <div className="success row" style={{ flexWrap: 'nowrap' }}>
+          <IconFlame size={24} aria-hidden="true" style={{ flex: 'none' }} />
+          <span>{t('sell.unburntTip')}</span>
+        </div>
+      )}
+
       <div className="card row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}>
         <span className="icon-tile" aria-hidden="true"><RouteIcon size={28} /></span>
         <div>
@@ -172,6 +191,13 @@ export function PriceStep({ draft, update, ref_, onNext }: StepProps) {
           <p style={{ margin: 0 }}>{t(`sell.route_${route}_help`)}</p>
         </div>
       </div>
+
+      {weight > 0 && (
+        <p className="helper row" style={{ flexWrap: 'nowrap', margin: 0 }}>
+          <IconLeaf size={20} aria-hidden="true" style={{ flex: 'none', color: 'var(--green)' }} />
+          {t('sell.impactPreview', { v: formatKg(impact.co2e_kg) })}
+        </p>
+      )}
 
       <NextButton disabled={!(weight > 0)} onClick={() => { update({ weightKg: weight }); onNext(); }} />
     </>

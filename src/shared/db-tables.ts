@@ -43,5 +43,6 @@ export function pricingTablesFromRows(r: ReferenceRows): PricingTables {
     materialRates,
     conditionFactors: cf,
     scrapValueShare: Number(setting('scrap_value_share') ?? 0.7),
+    unburntCableBonusPerKg: Number(setting('unburnt_cable_bonus_inr_per_kg') ?? 0),
   };
 }

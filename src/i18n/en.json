@@ -68,7 +68,9 @@
     "noLots": "No lots yet. Tap “Sell e-waste” to add your first one.",
     "record": "Verified record",
     "soldFor": "Sold for",
-    "fairPrice": "Fair price"
+    "fairPrice": "Fair price",
+    "impact": "My impact",
+    "impactHelp": "Money earned, cable saved from burning, badges"
   },
   "status": {
     "listed": "Listed",
@@ -270,7 +272,11 @@
     "recordExplain": "This code is your lot's verified record. Buyers use it as proof of where the lot came from.",
     "backToLots": "Back to my lots",
     "another": "Sell another",
-    "offlinePrices": "Showing saved sample prices. Live prices load when you are online."
+    "offlinePrices": "Showing saved sample prices. Live prices load when you are online.",
+    "unburntBonus": "Bonus for selling cable whole, not burnt (sample rate)",
+    "unburntTip": "Cable sold whole earns a bonus. Never burn it for copper.",
+    "total": "Fair price",
+    "impactPreview": "If sold to a verified buyer: about {{v}} kg CO₂e avoided (estimate)."
   },
   "safety": {
     "devices_intact": "I kept the devices whole. I did not break them open.",
@@ -326,5 +332,43 @@
     "verified": "Verified buyer",
     "notFound": "This lot was not found. Go back to your lots.",
     "notForSale": "This lot is not for sale any more."
+  },
+  "impact": {
+    "title": "My impact",
+    "back": "Back to my lots",
+    "earnings": "Money earned",
+    "fromLots_one": "from {{count}} lot sold",
+    "fromLots_other": "from {{count}} lots sold",
+    "materials": "Materials recovered",
+    "co2e": "CO₂e avoided (estimate)",
+    "cable": "Cable sold unburnt",
+    "battery": "Batteries handed over safely",
+    "reused": "Devices reused",
+    "deviceReused": "Device reused",
+    "basis_reuse": "Kept in use, not scrapped",
+    "kg": "{{v}} kg",
+    "kgCo2": "{{v}} kg",
+    "lotTitle": "Good done by this lot",
+    "estimateNote": "These are estimates, not exact numbers. They are not carbon credits.",
+    "noSales": "Sell your first lot to a verified buyer to see your impact here.",
+    "badgesTitle": "Badges",
+    "earned": "Earned",
+    "progress": "{{current}} of {{target}}",
+    "badge_first_sale": "First sale",
+    "badge_first_sale_help": "Sell a lot to a verified buyer",
+    "badge_unburnt_cable": "Clean cable",
+    "badge_unburnt_cable_help": "Sell 5 kg of cable whole, never burnt",
+    "badge_battery_safe": "Battery safe",
+    "badge_battery_safe_help": "Sell a battery lot with the safety checklist done",
+    "badge_reuse_first": "Reuse first",
+    "badge_reuse_first_help": "Sell a working device so it is used again",
+    "badge_safety_star": "Safety star",
+    "badge_safety_star_help": "Sell 5 lots with the full safety checklist",
+    "badge_ten_lots": "10 lots",
+    "badge_ten_lots_help": "Sell 10 lots to verified buyers",
+    "materialsTitle": "Materials recovered, by type (estimate)",
+    "howTitle": "How we estimate",
+    "howBody": "Materials = lot weight × the usual share of each material in that kind of item. CO₂e avoided = kg of each material × a factor for not making it new. A device that is used again counts the factory emissions of one new device instead. Only lots sold to a verified buyer count.",
+    "sourcesTodo": "Sources for these factors are still being checked (marked TODO). Factors updated {{date}}."
   }
 }

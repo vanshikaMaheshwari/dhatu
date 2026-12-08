@@ -364,3 +364,17 @@ table.data .num { text-align: right; }
 .photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); border-radius: 8px; }
 .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
 .bid-form .input { font: 700 24px var(--font-display); }
+
+/* ---------------------------------------------------------------- impact (milestone 4) */
+.impact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.impact-line { display: flex; gap: 12px; align-items: center; }
+.impact-value, .stat-value { font: 700 22px var(--font-display); line-height: 1.1; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.stat { display: flex; gap: 10px; align-items: center; border: var(--outline-worker) solid var(--ink); border-radius: var(--radius); padding: 10px; }
+.badge-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge { display: flex; flex-direction: column; gap: 4px; border: 2px dashed var(--muted); border-radius: var(--radius); padding: 10px; color: var(--muted); }
+.badge .badge-icon { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--muted); border-radius: 50%; }
+.badge-earned { border: var(--outline-worker) solid var(--ink); background: var(--marigold-soft); color: var(--ink); }
+.badge-earned .badge-icon { background: var(--marigold-deep); border-color: var(--ink); color: var(--ink); }
+.badge-status { font-weight: 600; font-size: var(--fs-helper); }
+.badge-earned .badge-status { color: var(--green); }

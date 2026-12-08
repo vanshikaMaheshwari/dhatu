@@ -4,6 +4,7 @@
 // so the PDF is in English with "Rs." amounts. Any text outside Latin-1
 // (e.g. a Hindi display name) is replaced by a safe fallback.
 import type { Receipt } from './trading';
+import { toLotImpact } from './impact';
 
 const INK = '#2C2C2A';
 const GREEN = '#27500A';
@@ -21,11 +22,23 @@ export function pdfSafe(s: string | null | undefined, fallback = '-'): string {
   return /^[\x20-\x7E\xA0-\xFF]*$/.test(s) ? s : fallback;
 }
 
+/** 1 decimal, or 2 below 1 kg so a phone's few grams do not show as 0. */
+const kg1 = (v: number) => {
+  const d = Math.abs(v) < 1 ? 100 : 10;
+  return (Math.round(v * d) / d).toLocaleString('en-IN');
+};
+
 const METHOD: Record<Receipt['method'], string> = {
   bid: 'Best offer accepted',
   fallback: 'Sure buyer (fallback)',
   repair: 'Sent to repairer',
 };
+
+/** "Galaxy S25 Ultra (Smartphone)", or just the category when there is no separate model name. */
+function itemLabel(r: Receipt): string {
+  const model = pdfSafe(r.model_text, r.category_name);
+  return model.trim().toLowerCase() === r.category_name.trim().toLowerCase() ? r.category_name : `${model} (${r.category_name})`;
+}
 
 export interface ReceiptRow {
   label: string;
@@ -44,7 +57,7 @@ export function receiptRows(r: Receipt): { rows: ReceiptRow[]; price: string; fa
   ];
   if (r.buyer_reg_no) rows.push({ label: 'Buyer registration', value: pdfSafe(r.buyer_reg_no) });
   rows.push(
-    { label: 'Item', value: `${pdfSafe(r.model_text, r.category_name)} (${r.category_name})` },
+    { label: 'Item', value: itemLabel(r) },
     { label: 'Quantity / weight', value: `${r.quantity} / ${Number(r.weight_kg).toFixed(3)} kg` },
     { label: 'Ward', value: pdfSafe(r.ward_name, 'Not recorded') },
     { label: 'How it was sold', value: METHOD[r.method] },
@@ -52,6 +65,15 @@ export function receiptRows(r: Receipt): { rows: ReceiptRow[]; price: string; fa
   if (r.is_hazardous) rows.push({ label: 'Handling', value: 'Hazardous (batteries): stored and handed over safely' });
   if (Number(r.cable_unburnt_kg) > 0) {
     rows.push({ label: 'Cable sold unburnt', value: `${Number(r.cable_unburnt_kg).toFixed(1)} kg (open burning avoided)` });
+  }
+  const impact = toLotImpact(r.impact);
+  if (impact) {
+    if (impact.basis === 'reuse') {
+      rows.push({ label: 'Impact (estimate)', value: `Device kept in use: about ${kg1(impact.co2e_kg)} kg CO2e of new manufacturing avoided` });
+    } else {
+      rows.push({ label: 'Impact (estimate)', value: `About ${kg1(impact.materials_kg)} kg of materials recovered, ${kg1(impact.co2e_kg)} kg CO2e avoided` });
+    }
+    if (impact.battery_kg > 0) rows.push({ label: 'Battery handed over', value: `${kg1(impact.battery_kg)} kg of lithium cells, handed over intact (not burnt or dumped)` });
   }
   return { rows, price: rs(r.price_inr), fair: rs(r.fair_estimate_inr) };
 }
@@ -140,6 +162,7 @@ export async function buildReceiptPdf(r: Receipt): Promise<Blob> {
   const foot = doc.internal.pageSize.getHeight() - 12;
   doc.text('Prices are SAMPLE DATA for a demo. No real payment was processed by Dhatu.', M, foot);
   doc.text('Buyer can use this record as sourcing evidence for EPR / CPCB reporting.', M, foot + 4);
+  doc.text('Impact figures are estimates (method shown in the app). They are not carbon credits.', M, foot - 4);
 
   return doc.output('blob');
 }

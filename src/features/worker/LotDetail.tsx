@@ -18,6 +18,8 @@ import { useCategories, useLocalName } from '../../lib/reference';
 import { formatInr } from '../../lib/format';
 import { acceptBid, acceptFallback, lotOffers, tradeReceipt, type Offer, type Receipt } from '../../lib/trading';
 import { buildReceiptPdf, downloadBlob, receiptFileName, shareReceipt } from '../../lib/receipt';
+import { toLotImpact } from '../../lib/impact';
+import { ImpactCard } from '../../components/ImpactCard';
 import { LotTicket, type LotSummary } from './LotTicket';
 
 const LOT_COLS = 'id, category, model_text, status, route, fair_estimate_inr, final_price_inr, weight_kg, quantity, is_battery, record_hash, created_at';
@@ -244,6 +246,7 @@ function SoldPanel({ lotId, justSold }: { lotId: string; justSold: boolean }) {
   if (receipt.loading) return <Loading />;
   if (receipt.error !== null) return <ErrorBox error={receipt.error} onRetry={receipt.reload} />;
   const r = receipt.data!;
+  const impact = toLotImpact(r.impact);
 
   return (
     <>
@@ -264,6 +267,7 @@ function SoldPanel({ lotId, justSold }: { lotId: string; justSold: boolean }) {
         <dd style={{ margin: 0, fontWeight: 600 }}>{r.receipt_no}</dd>
       </dl>
       {r.is_hazardous && <Warning>{t('sell.storage3')}</Warning>}
+      {impact && <ImpactCard impact={impact} />}
       <div className="stack" style={{ gap: 6 }}>
         <strong><IconCertificate size={20} aria-hidden="true" style={{ verticalAlign: '-4px' }} /> {t('worker.record')}</strong>
         <div className="hash-full">{r.record_hash}</div>

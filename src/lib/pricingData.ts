@@ -6,6 +6,7 @@ import pricingJson from '../config/pricing-sample.json';
 import { pricingTablesFromConfig } from '../shared/config-tables';
 import { pricingTablesFromRows, type ReferenceRows } from '../shared/db-tables';
 import type { PricingTables } from '../shared/pricing';
+import { impactTablesFromConfig, impactTablesFromRows, type ImpactTables } from '../shared/impact';
 import type { ModelEntry } from '../device-id/match';
 import type { SafetyCategory } from '../shared/safety';
 import { supabase } from './supabase';
@@ -27,6 +28,7 @@ export interface SellReference {
   categories: CategoryRow[];
   models: ModelEntry[];
   tables: PricingTables;
+  impact: ImpactTables;
   pricesUpdated: string;
   minBidRatio: number;
 }
@@ -39,6 +41,7 @@ function bundled(): SellReference {
       key: m.code, code: m.code, match: m.match as 'code' | 'name', brand: m.brand, name: m.name, category: m.category,
     })),
     tables: pricingTablesFromConfig(),
+    impact: impactTablesFromConfig(),
     pricesUpdated: pricingJson.last_updated,
     minBidRatio: 0.8,
   };
@@ -47,15 +50,16 @@ function bundled(): SellReference {
 async function live(): Promise<SellReference> {
   if (!supabase) throw new Error('offline');
   const sb = supabase;
-  const [cats, models, prices, comp, rates, settings] = await Promise.all([
+  const [cats, models, prices, comp, rates, settings, factors] = await Promise.all([
     sb.from('categories').select('*'),
     sb.from('device_models').select('id, code_pattern, match_kind, brand, name, category'),
     sb.from('resale_prices').select('model_id, category, price_good_inr'),
     sb.from('composition').select('category, material, kg_per_kg'),
     sb.from('material_rates').select('material, inr_per_kg'),
     sb.from('app_settings').select('key, value'),
+    sb.from('impact_factors').select('material, co2e_kg_per_kg'),
   ]);
-  const err = cats.error ?? models.error ?? prices.error ?? comp.error ?? rates.error ?? settings.error;
+  const err = cats.error ?? models.error ?? prices.error ?? comp.error ?? rates.error ?? settings.error ?? factors.error;
   if (err) throw err;
 
   const categories = (cats.data as CategoryRow[]).map((c) => ({
@@ -78,6 +82,7 @@ async function live(): Promise<SellReference> {
       key: String(m.id), code: m.code_pattern, match: m.match_kind, brand: m.brand, name: m.name, category: m.category,
     })),
     tables: pricingTablesFromRows(rows),
+    impact: impactTablesFromRows({ ...rows, impact_factors: factors.data as { material: string; co2e_kg_per_kg: number }[] }),
     pricesUpdated: String(setting('prices_last_updated') ?? pricingJson.last_updated),
     minBidRatio: Number(setting('min_bid_ratio') ?? 0.8),
   };

@@ -53,7 +53,10 @@ describe('translations', () => {
       for (const m of code.matchAll(/\bk="([a-zA-Z0-9_]+\.[a-zA-Z0-9_.]+)"/g)) used.add(m[1]);
     }
     expect(used.size).toBeGreaterThan(50);
-    const missing = [...used].filter((k) => typeof get(en as Tree, k) !== 'string' || typeof get(hi as Tree, k) !== 'string');
+    // Plural keys (t('x.y', { count })) live as x.y_one / x.y_other.
+    const has = (tree: Tree, k: string) =>
+      typeof get(tree, k) === 'string' || (typeof get(tree, `${k}_one`) === 'string' && typeof get(tree, `${k}_other`) === 'string');
+    const missing = [...used].filter((k) => !has(en as Tree, k) || !has(hi as Tree, k));
     expect(missing).toEqual([]);
   });
 });

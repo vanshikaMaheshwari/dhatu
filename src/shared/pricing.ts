@@ -4,6 +4,7 @@
 //
 //   Working + reusable category: buyback price (model, else category) x condition factor x quantity
 //   Otherwise: scrap = weight x sum(composition share x material rate) x scrap value share
+//              + for cable sold whole: weight x unburnt-cable bonus per kg
 //
 // All prices are SAMPLE DATA.
 
@@ -31,6 +32,8 @@ export interface PricingTables {
   materialRates: Record<string, number>;
   conditionFactors: Record<Condition, number>;
   scrapValueShare: number;
+  /** SAMPLE: extra INR per kg for cable sold whole instead of burnt. */
+  unburntCableBonusPerKg: number;
 }
 
 export interface PriceInput {
@@ -55,7 +58,7 @@ export interface PriceEstimate {
   /** Shown to the worker so the method is visible. */
   breakdown:
     | { kind: 'resale'; basePriceInr: number; source: 'model' | 'category'; conditionFactor: number; quantity: number }
-    | { kind: 'scrap'; materials: MaterialLine[]; grossInr: number; share: number };
+    | { kind: 'scrap'; materials: MaterialLine[]; grossInr: number; share: number; unburntBonusInr: number };
 }
 
 /** Round half away from zero to whole rupees, robust to float noise (matches SQL round()). */
@@ -95,10 +98,11 @@ export function estimatePrice(input: PriceInput, t: PricingTables): PriceEstimat
   });
   const perKg = Object.entries(comp).reduce((s, [m, share]) => s + share * (t.materialRates[m] ?? 0), 0);
   const gross = perKg * input.weightKg;
+  const bonus = input.category === 'cable' ? input.weightKg * (t.unburntCableBonusPerKg ?? 0) : 0;
   return {
-    estimateInr: roundInr(gross * t.scrapValueShare),
+    estimateInr: roundInr(gross * t.scrapValueShare + bonus),
     method: 'scrap',
-    breakdown: { kind: 'scrap', materials, grossInr: gross, share: t.scrapValueShare },
+    breakdown: { kind: 'scrap', materials, grossInr: gross, share: t.scrapValueShare, unburntBonusInr: bonus },
   };
 }
 
