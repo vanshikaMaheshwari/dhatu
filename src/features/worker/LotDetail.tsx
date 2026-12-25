@@ -1,11 +1,11 @@
 // One lot, from the worker's side: see offers (best first), accept one or the
 // sure (fallback) buyer, then get the receipt and share it to WhatsApp.
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   IconArrowLeft, IconBrandWhatsapp, IconCertificate, IconCheck, IconCircleCheck, IconDownload,
-  IconRefresh, IconShieldCheck, IconX,
+  IconEdit, IconMapPin, IconRefresh, IconShieldCheck, IconTruck, IconX,
 } from '@tabler/icons-react';
 import { Screen } from '../../components/Screen';
 import { Bi } from '../../components/Bi';
@@ -21,6 +21,8 @@ import { buildReceiptPdf, downloadBlob, receiptFileName, shareReceipt } from '..
 import { toLotImpact } from '../../lib/impact';
 import { ImpactCard } from '../../components/ImpactCard';
 import { LotTicket, type LotSummary } from './LotTicket';
+import { lotPickup, mapsUrl, whatsappUrl, type Pickup } from '../../lib/pickup';
+import { PickupFacts, formatSlot } from '../../components/PickupFacts';
 
 const LOT_COLS = 'id, category, model_text, status, route, fair_estimate_inr, final_price_inr, weight_kg, quantity, is_battery, record_hash, created_at';
 const POLL_MS = 20_000;
@@ -34,6 +36,7 @@ export function LotDetail() {
   const categories = useCategories();
   const localName = useLocalName();
   const [justSold, setJustSold] = useState(false);
+  const pickupSaved = Boolean((useLocation().state as { pickupSaved?: boolean } | null)?.pickupSaved);
 
   const lot = useQuery(
     () => unwrap<LotSummary | null>(db().from('lots').select(LOT_COLS).eq('id', id).eq('seller_id', profile!.id).maybeSingle()),
@@ -61,7 +64,7 @@ export function LotDetail() {
       {status === 'listed' && (
         <OffersPanel lotId={id} onSold={() => { setJustSold(true); lot.reload(); }} />
       )}
-      {status === 'sold' && <SoldPanel lotId={id} justSold={justSold} />}
+      {status === 'sold' && <SoldPanel lotId={id} justSold={justSold} pickupSaved={pickupSaved} />}
       {status !== 'listed' && status !== 'sold' && <div className="info">{t('lot.notForSale')}</div>}
     </Screen>
   );
@@ -223,9 +226,11 @@ function OfferBy({ offer }: { offer: Offer }) {
   );
 }
 
-function SoldPanel({ lotId, justSold }: { lotId: string; justSold: boolean }) {
+function SoldPanel({ lotId, justSold, pickupSaved }: { lotId: string; justSold: boolean; pickupSaved: boolean }) {
   const { t } = useTranslation();
   const receipt = useQuery(() => tradeReceipt(lotId), [lotId]);
+  const pickup = useQuery(() => lotPickup(lotId), [lotId]);
+  const needsPickup = pickup.data?.status === 'none';
   const [working, setWorking] = useState<'share' | 'download' | null>(null);
   const [error, setError] = useState<unknown>(null);
 
@@ -266,6 +271,8 @@ function SoldPanel({ lotId, justSold }: { lotId: string; justSold: boolean }) {
         <dt className="helper">{t('lot.receiptNo')}</dt>
         <dd style={{ margin: 0, fontWeight: 600 }}>{r.receipt_no}</dd>
       </dl>
+      <PickupSection pickup={pickup.data ?? null} error={pickup.error} onRetry={pickup.reload}
+        lotId={lotId} receiptNo={r.receipt_no} saved={pickupSaved} />
       {r.is_hazardous && <Warning>{t('sell.storage3')}</Warning>}
       {impact && <ImpactCard impact={impact} />}
       <div className="stack" style={{ gap: 6 }}>
@@ -274,7 +281,13 @@ function SoldPanel({ lotId, justSold }: { lotId: string; justSold: boolean }) {
       </div>
       {error !== null && <ErrorBox error={error} />}
       <div className="bottom-action stack">
-        <button type="button" className="btn btn-primary btn-block" disabled={working !== null} onClick={() => void run('share', r)}>
+        {needsPickup && (
+          <Link to={`/worker/lots/${lotId}/pickup`} className="btn btn-primary btn-block">
+            <IconMapPin size={28} aria-hidden="true" />
+            <Bi k="pickup.set" />
+          </Link>
+        )}
+        <button type="button" className={`btn ${needsPickup ? 'btn-secondary' : 'btn-primary'} btn-block`} disabled={working !== null} onClick={() => void run('share', r)}>
           <IconBrandWhatsapp size={28} aria-hidden="true" />
           {working === 'share' ? t('lot.preparing') : <Bi k="lot.share" />}
         </button>
@@ -284,5 +297,57 @@ function SoldPanel({ lotId, justSold }: { lotId: string; justSold: boolean }) {
         </button>
       </div>
     </>
+  );
+}
+
+function PickupSection({ pickup, error, onRetry, lotId, receiptNo, saved }: {
+  pickup: Pickup | null; error: unknown; onRetry: () => void; lotId: string; receiptNo: string; saved: boolean;
+}) {
+  const { t, i18n } = useTranslation();
+  if (error !== null) return <ErrorBox error={error} onRetry={onRetry} />;
+  if (!pickup) return null;
+
+  if (pickup.status === 'collected') {
+    return (
+      <div className="success row" role="status" style={{ flexWrap: 'nowrap' }}>
+        <IconTruck size={26} aria-hidden="true" style={{ flexShrink: 0 }} />
+        <span>{t('pickup.collectedBody')}</span>
+      </div>
+    );
+  }
+
+  if (pickup.status === 'none') {
+    return (
+      <div className="card stack">
+        <strong className="row"><IconTruck size={26} color="var(--green)" aria-hidden="true" /><Bi k="pickup.title" /></strong>
+        <span>{t('pickup.askBody')}</span>
+      </div>
+    );
+  }
+
+  const message = t('pickup.waText', {
+    receipt: receiptNo,
+    slot: formatSlot(t, i18n.language, pickup.slot_date, pickup.slot_part),
+    landmark: pickup.landmark ?? '',
+    map: pickup.lat !== null && pickup.lng !== null ? mapsUrl(pickup.lat, pickup.lng) : (pickup.ward_name ?? ''),
+  });
+
+  return (
+    <div className="card stack">
+      {saved && <div className="success pop" role="status">{t('pickup.savedBody')}</div>}
+      <strong className="row"><IconTruck size={26} color="var(--green)" aria-hidden="true" /><Bi k="pickup.scheduledTitle" /></strong>
+      <PickupFacts p={pickup} />
+      <span className="helper">{t('pickup.onlyBuyer', { name: pickup.other_name ?? t('lot.buyer') })}</span>
+      <div className="stack" style={{ gap: 8 }}>
+        <a className="btn btn-secondary btn-block" href={whatsappUrl(message, pickup.other_phone)} target="_blank" rel="noopener noreferrer">
+          <IconBrandWhatsapp size={26} aria-hidden="true" />
+          <Bi k="pickup.messageBuyer" />
+        </a>
+        <Link to={`/worker/lots/${lotId}/pickup`} className="btn btn-secondary btn-block">
+          <IconEdit size={24} aria-hidden="true" />
+          <Bi k="pickup.change" />
+        </Link>
+      </div>
+    </div>
   );
 }

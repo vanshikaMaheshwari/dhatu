@@ -13,6 +13,7 @@ import { eprPurchases, tradeReceipt } from '../../lib/trading';
 import { buildReceiptPdf, downloadBlob, receiptFileName } from '../../lib/receipt';
 import { eprCsv } from '../../shared/csv';
 import { RecyclerNav } from './RecyclerNav';
+import { PickupList } from './PickupList';
 
 export function RecyclerPurchases() {
   const { t } = useTranslation();
@@ -46,6 +47,10 @@ export function RecyclerPurchases() {
     <Screen kind="data">
       <h1 style={{ margin: 0 }}>{t('recycler.purchasesTitle')}</h1>
       <RecyclerNav />
+
+      <PickupList />
+
+      <h2 style={{ margin: 0 }}>{t('pickup.purchasesTitle')}</h2>
 
       <div className="row">
         <button type="button" className="btn btn-primary" onClick={exportCsv} disabled={!rows.data || rows.data.length === 0}>

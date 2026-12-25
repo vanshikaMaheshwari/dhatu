@@ -20,6 +20,7 @@ import { RecyclerPurchases } from './features/recycler/RecyclerPurchases';
 
 // The map screens load Leaflet on demand so worker phones never download it.
 const OfficerHome = lazy(() => import('./features/city/OfficerHome').then((m) => ({ default: m.OfficerHome })));
+const PickupPage = lazy(() => import('./features/worker/PickupPage').then((m) => ({ default: m.PickupPage })));
 const ReportPage = lazy(() => import('./features/public/ReportPage').then((m) => ({ default: m.ReportPage })));
 const lazyPage = (node: ReactNode) => <Suspense fallback={<Loading />}>{node}</Suspense>;
 
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="/worker" element={<RequireRole role="worker"><WorkerHome /></RequireRole>} />
           <Route path="/worker/sell" element={<RequireRole role="worker"><SellFlow /></RequireRole>} />
           <Route path="/worker/lots/:id" element={<RequireRole role="worker"><LotDetail /></RequireRole>} />
+          <Route path="/worker/lots/:id/pickup" element={<RequireRole role="worker">{lazyPage(<PickupPage />)}</RequireRole>} />
           <Route path="/worker/impact" element={<RequireRole role="worker"><WorkerImpact /></RequireRole>} />
           <Route path="/recycler" element={<RequireRole role="recycler"><RecyclerHome /></RequireRole>} />
           <Route path="/recycler/lots/:id" element={<RequireRole role="recycler"><RecyclerLot /></RequireRole>} />
